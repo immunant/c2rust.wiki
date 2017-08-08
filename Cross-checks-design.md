@@ -1,13 +1,13 @@
 We need to insert cross-checks on both the C and Rust code, and the cross-checks need to (mostly) match.
 We assume that we have 2 parallel compilation pipelines, one per language:
 * C -> clang -> clang AST -> clang IR emitter -> LLVM IR -> LLVM compilation -> output executable
-* C -> clang -> clang AST -> C2Rust -> Rust -> Rust frontend -> LLVM IR -> LLVM compilation -> output executable
+* C -> clang -> clang AST -> C2Rust transpiler -> Rust -> Rust frontend -> LLVM IR -> LLVM compilation -> output executable
 
 We can insert our cross-checks in several places in both pipelines: directly on C code, on clang AST, or on LLVM IR. We believe the most flexible solution is a hybrid approach.
 
 # The hybrid approach
 To reduce the C2Rust user's porting effort, we should automatically insert as many cross-checks as possible. Additionally, most of the cross-checks should not be visible in Rust code, which means that the best place to insert them is the LLVM IR. However, this has a few drawbacks:
-* So late in the pipeline, the LLVM IRs might not exactly match between the 2 front-end languages.
+* Late in the pipeline, the LLVM IRs might not exactly match between the 2 front-end languages.
   For example, the C function `void foo(const char *arr, size_t len)` might have been translated to `fn foo(arr: &[u8])`. This could be due to either automatic or manual refactoring.
 * Some front-end information might not be available in the IR, e.g., type information. For example, C structures do not correspond 1:1 to LLVM IR structures, and we might need the former to implement more advanced checks.
 
