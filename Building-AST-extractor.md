@@ -1,3 +1,5 @@
+**NOTE:** On macOS and Linux, you can use `build_ast_extractor.py` to perform these steps.
+
 Building this ast-extractor currently requires an LLVM project checkout.
 I haven't sliced the portion of the CMake build system that LLVM uses
 to build its tools. These instruction use the directory `~/clang-llvm`
