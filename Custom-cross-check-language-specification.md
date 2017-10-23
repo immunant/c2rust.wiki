@@ -13,6 +13,15 @@ TODO
 ## Inline or external
 The simplest way to link each configuration entry to its corresponding cross-check is to write the entries inline in the C/Rust source code. However, this approach could make the Rust code very ugly and difficult to maintain. It would also make it difficult to distribute the Rust code without the associated cross-checks, or distribute them as two separate packages and merge them on the client side.
 
+In the current implementation of the Rust cross-checker, configuration settings are passed to the enclosing scope's `#[cross_check]` attribute, e.g.:
+```
+#[cross_check(yes, name=foo)]
+fn bar() { }
+
+#[cross_check(yes, id=0x1234)]
+fn baz() { }
+```
+
 An alternative solution is to store all cross-check configuration entries in separate text files that exclusively contain the cross-check information. This solves the aforementioned problems, but comes with its own challenges. When making either manual or automated changes to either the C or Rust code, the corresponding cross-check metadata would have to be kept in sync. Additionally, we would need a mechanism to associate configuration entries with their corresponding cross-checks, which is discussed in the next section.
 
 ## Configuration keys
