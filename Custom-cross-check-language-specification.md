@@ -12,17 +12,17 @@ In its proposed form, the cross-check metadata would be stored as a JSON encodin
 An example of a possible configuration file for a function `foo` with 3 arguments looks something like:
 ```
 [
-  { "c": {                // Cross-check configuration for the C variant
-      "key": "foo",       // Which cross-check this entry is for (see below)
-      "args": [           // How to cross-check each argument
-         "default",       // Use the default cross-check setting
-         "skip",          // Skip cross-checking this argument
+  { "c": {                 // Cross-check configuration for the C variant
+      "key": "main.c:foo", // Which cross-check this entry is for (see below)
+      "args": [            // How to cross-check each argument
+         "default",        // Use the default cross-check setting
+         "skip",           // Skip cross-checking this argument
          "default"
       ],
-      "return": "skip"    // Skip cross-checking the return value
+      "return": "skip"     // Skip cross-checking the return value
     },
-    "rust": {             // Cross-check configuration for the Rust variant
-      "key": "foo",
+    "rust": {              // Cross-check configuration for the Rust variant
+      "key": "main.rs:foo",
       "args": [
          "default",
          "skip",
