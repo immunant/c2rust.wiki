@@ -33,7 +33,7 @@ An example configuration file for a function `foo` with 3 arguments would look s
 ]
 ```
 
-## Inline or external
+## Inline vs external configuration
 The simplest way to link each configuration entry to its corresponding cross-check is to write the entries inline in the C/Rust source code. However, this approach could make the Rust code very ugly and difficult to maintain. It would also make it difficult to distribute the Rust code without the associated cross-checks, or distribute them as two separate packages and merge them on the client side.
 
 In the current implementation of the Rust cross-checker, configuration settings are passed to the enclosing scope's `#[cross_check]` attribute, e.g.:
