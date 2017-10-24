@@ -24,8 +24,7 @@ An example of a possible configuration file for a function `foo` with 3 argument
     "rust": {              // Cross-check configuration for the Rust variant
       "key": "main.rs:foo",
       "args": [
-         "default",
-         "skip",
+         "default",        // The Rust version of foo only has 2 arguments
          "default"
       ],
       "return": "skip"
