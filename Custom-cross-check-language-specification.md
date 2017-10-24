@@ -15,8 +15,8 @@ An example of a possible configuration file for a function `foo` with 3 argument
   { "c": {                 // Cross-check configuration for the C variant
       "key": "main.c:foo", // Which cross-check this entry is for (see below)
       "args": [            // How to cross-check each argument
-         "default",        // Use the default cross-check setting
-         "skip",           // Skip cross-checking this argument
+         "default",        // Use the default cross-check setting for the first argument
+         "skip",           // Skip cross-checking the second argument
          "default"
       ],
       "return": "skip"     // Skip cross-checking the return value
