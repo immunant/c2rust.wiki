@@ -7,7 +7,7 @@ Note that this list is not exhaustive, so there may be many more cases of mismat
 To handle all these cases, we need a language that lets us add new cross-checks, or modify or delete existing ones.
 
 # The cross-check language
-In its proposed form, the cross-check metadata would be stored as a JSON encoding of an array of configuration entries. Each configuration entry describes the configuration for that specific check, and for every language.
+In its proposed form, the cross-check metadata would be stored as a JSON (or TOML or some other text format) encoding of an array of configuration entries. Each configuration entry describes the configuration for that specific check, and for every language.
 
 An example of a possible configuration file for a function `foo` with 3 arguments looks something like:
 ```
