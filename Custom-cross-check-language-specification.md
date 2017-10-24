@@ -7,8 +7,32 @@ Note that this list is not exhaustive, so there may be many more cases of mismat
 To handle all these cases, we need a language that lets us add new cross-checks, or modify or delete existing ones.
 
 # The cross-check language
+In its proposed form, the cross-check metadata would be stored as a JSON encoding of an array of configuration entries. Each configuration entry describes the configuration for that specific check, and for every language.
 
-TODO
+An example of a possible configuration file for a function `foo` with 3 arguments looks something like:
+```
+[
+  { "c": {                // Cross-check configuration for the C variant
+      "key": "foo",       // Which cross-check this entry is for (see below)
+      "args": [           // How to cross-check each argument
+         "default",       // Use the default cross-check setting
+         "skip",          // Skip cross-checking this argument
+         "default"
+      ],
+      "return": "skip"    // Skip cross-checking the return value
+    },
+    "rust": {             // Cross-check configuration for the Rust variant
+      "key": "foo",
+      "args": [
+         "default",
+         "skip",
+         "default"
+      ],
+      "return": "skip"
+    }
+  }
+]
+```
 
 ## Inline or external
 The simplest way to link each configuration entry to its corresponding cross-check is to write the entries inline in the C/Rust source code. However, this approach could make the Rust code very ugly and difficult to maintain. It would also make it difficult to distribute the Rust code without the associated cross-checks, or distribute them as two separate packages and merge them on the client side.
