@@ -53,6 +53,8 @@ If we store cross-check configuration separately from the cross-checks themselve
 
   * Alternatively, we can use the exact location as the key, i.e., the file name + line number, e.g., `main.rs:12`. This cannot handle more than one cross-check per line, and also requires keeping the line numbers updated.
 
+  * If we can establish that every function of interest gets at least a local symbol in the object file, we could use the file + symbol name as the key, with or without C++/Rust name mangling.
+
   * We could assign each cross-check a UUID, and use that as the key. To make this work, we would also need to tag each cross-check in the source code with its UUID, like this:
 ```rust
 #[cross_check(uuid="00000000-0000-0000-0000-000000000000")]
