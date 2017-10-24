@@ -26,9 +26,9 @@ An alternative solution is to store all cross-check configuration entries in sep
 
 ## Configuration keys
 If we store cross-check configuration separately from the cross-checks themselves, we need a mapping between cross-checks and configuration entries. If we look at this mapping as a key-value store, then the cross-checks are the keys and the entries are values. We have several ways of encoding the keys:
-  * If we only place cross-checks at clearly identifiable source code locations, e.g., functions, we can just reference them by name and scope. For example, the cross-check configuration for function `foo` in file `main.c` could use the key `main.c:foo`. This should work well for C code, but might run into issues with C++ constructs like anonymous namespaces and lambdas.
+  * If we only place cross-checks at clearly identifiable source code locations, e.g., functions, we can just reference them by name and scope. For example, the cross-check configuration for function `foo` in file `main.c` could use the key `main.rs:foo`. This should work well for C code, but might run into issues with C++ constructs like anonymous namespaces and lambdas.
 
-  * Alternatively, we can use the exact location as the key, i.e., the file name + line number, e.g., `main.c:12`. This cannot handle more than one cross-check per line, and also requires keeping the line numbers updated.
+  * Alternatively, we can use the exact location as the key, i.e., the file name + line number, e.g., `main.rs:12`. This cannot handle more than one cross-check per line, and also requires keeping the line numbers updated.
 
   * We could assign each cross-check a UUID, and use that as the key. To make this work, we would also need to tag each cross-check in the source code with its UUID, like this:
 ```
