@@ -14,7 +14,7 @@ TODO
 The simplest way to link each configuration entry to its corresponding cross-check is to write the entries inline in the C/Rust source code. However, this approach could make the Rust code very ugly and difficult to maintain. It would also make it difficult to distribute the Rust code without the associated cross-checks, or distribute them as two separate packages and merge them on the client side.
 
 In the current implementation of the Rust cross-checker, configuration settings are passed to the enclosing scope's `#[cross_check]` attribute, e.g.:
-```
+```rust
 #[cross_check(yes, name=foo)]
 fn bar() { }
 
@@ -31,7 +31,7 @@ If we store cross-check configuration separately from the cross-checks themselve
   * Alternatively, we can use the exact location as the key, i.e., the file name + line number, e.g., `main.rs:12`. This cannot handle more than one cross-check per line, and also requires keeping the line numbers updated.
 
   * We could assign each cross-check a UUID, and use that as the key. To make this work, we would also need to tag each cross-check in the source code with its UUID, like this:
-```
+```rust
 #[cross_check(uuid="00000000-0000-0000-0000-000000000000")]
 fn baz() { }
 ```
