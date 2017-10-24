@@ -59,4 +59,9 @@ If we store cross-check configuration separately from the cross-checks themselve
 fn baz() { }
 ```
 
+There are some potential issues with using the paths of source files as components of the keys.
+All the paths must be relative to either the configuration file, or to some other specified location, e.g., the project top-level directory.
+The latter case implies that both the C and Rust compilers are aware of this top-level location, so they can use it to build the lookup keys for the cross-checks.
+Additionally, the compilers need to be able to locate the cross-check configuration files.
+
 Any suggestions and comments on how to handle this are appreciated.
