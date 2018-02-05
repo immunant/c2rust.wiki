@@ -60,3 +60,8 @@ $ cd build-xcode
 $ cmake -G Xcode ../llvm/
 $ open LLVM.xcodeproj
 ```
+
+Debugging the AST Extractor
+===========================
+
+The `ast-extractor` uses [LLVMs debug macros](http://llvm.org/docs/ProgrammersManual.html#the-debug-macro-and-debug-option). To enable debug output add `-debug-only ast-extractor` to the command line invocation.
