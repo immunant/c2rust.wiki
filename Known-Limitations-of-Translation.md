@@ -15,6 +15,7 @@ This document is to track things that we know the translator can't handle, as we
   * `restrict` pointers (Rust has references)
   * inline assembly (see https://github.com/GaloisInc/C2Rust/issues/96)
   * macros (see https://github.com/GaloisInc/C2Rust/issues/9)
+  * SIMD/vector types (see https://github.com/GaloisInc/C2Rust/issues/94)
 
 # Likely won't ever support
 
