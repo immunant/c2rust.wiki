@@ -6,16 +6,16 @@ This document is to track things that we know the translator can't handle, as we
   * variadic function definitions (blocked by Rust language)
   * some static initializers (blocked by Rust language)
   * preserving comments
-  * `long double` and `_Complex` types (partially blocked by Rust language, see https://github.com/GaloisInc/C2Rust/issues/17)
+  * `long double` and `_Complex` types (partially blocked by Rust language, see [#17](../../issues/17))
 
 # Unimplemented, _might_ be implementable but very low priority
 
   * GNU packed structs (Rust has `#[repr(packed)]` compatible with `#[repr(C)]`)
   * `inline` functions (Rust has `#[inline]`)
   * `restrict` pointers (Rust has references)
-  * inline assembly (see https://github.com/GaloisInc/C2Rust/issues/96)
-  * macros (see https://github.com/GaloisInc/C2Rust/issues/9)
-  * SIMD/vector types (see https://github.com/GaloisInc/C2Rust/issues/94)
+  * inline assembly (see [#96](../../issues/96))
+  * macros (see [#9](../../issues/9))
+  * SIMD/vector types (see [#94](../../issues/94))
 
 # Likely won't ever support
 
