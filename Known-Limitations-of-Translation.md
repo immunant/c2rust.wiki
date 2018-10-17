@@ -4,7 +4,6 @@ This document is to track things that we know the translator can't handle, as we
 
   * bitfields
   * variadic function definitions (blocked by Rust language)
-  * some static initializers (blocked by Rust language)
   * preserving comments (WIP)
   * `long double` and `_Complex` types (partially blocked by Rust language)
 
@@ -15,7 +14,7 @@ This document is to track things that we know the translator can't handle, as we
   * `restrict` pointers (Rust has references)
   * inline assembly
   * macros
-  * SIMD/vector types
+  * SIMD functions with no rust equivalent & shuffle vectors
 
 # Likely won't ever support
 
