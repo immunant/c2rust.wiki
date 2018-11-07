@@ -14,7 +14,7 @@ This document is to track things that we know the translator can't handle, as we
   * `restrict` pointers (Rust has references)
   * inline assembly
   * macros
-  * SIMD functions with no rust equivalent, shuffle & convert vectors
+  * SIMD functions with no rust equivalent
 
 # Likely won't ever support
 
