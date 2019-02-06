@@ -2,7 +2,6 @@ This document is to track things that we know the translator can't handle, as we
 
 # Unimplemented
 
-  * bitfields
   * variadic function definitions (blocked by Rust language)
   * preserving comments (WIP)
   * `long double` and `_Complex` types (partially blocked by Rust language)
