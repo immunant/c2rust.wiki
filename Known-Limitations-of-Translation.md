@@ -5,11 +5,10 @@ This document is to track things that we know the translator can't handle, as we
   * variadic function definitions (blocked by Rust language)
   * preserving comments (WIP)
   * `long double` and `_Complex` types (partially blocked by Rust language)
+  * GNU packed and aligned structs (blocked by Rust language: https://github.com/rust-lang/rust/issues/59154)
 
 # Unimplemented, _might_ be implementable but very low priority
 
-  * GNU packed structs (Rust has `#[repr(packed)]` compatible with `#[repr(C)]`)
-  * `inline` functions (Rust has `#[inline]`)
   * `restrict` pointers (Rust has references)
   * inline assembly
   * macros
