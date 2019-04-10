@@ -23,3 +23,7 @@ This document is to track things that we know the translator can't handle, as we
 
   * The translator itself requires the nightly listed here: https://github.com/immunant/c2rust/blob/master/rust-toolchain
   * A subset of translated code requires nightly. This is tracked here: https://github.com/immunant/c2rust/issues/46
+
+# Miscellaneous
+
+* LLVM 7 improves support for X86 intrinsics; if you are translating SIMD code, we recommend you use LLVM 7 or later.
