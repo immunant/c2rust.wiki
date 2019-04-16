@@ -12,7 +12,7 @@ This document is to track things that we know the translator can't handle, as we
   * `restrict` pointers (Rust has references)
   * inline assembly
   * macros
-  * SIMD functions with no rust equivalent
+  * Non x86/64 SIMD function/types and x86/64 SIMD function/types which have no Rust equivalent
 
 # Likely won't ever support
 
