@@ -4,7 +4,7 @@ This document is to track things that we know the translator can't handle, as we
 
   * `_Complex` types (partially blocked by Rust language)
   * GNU structs that are both packed and aligned (blocked by Rust language: https://github.com/rust-lang/rust/issues/59154)
-  * GCC `__atomic_*` builtin functions ([#134](../../issues/134))
+  * GCC `__atomic_*` builtin functions ([#134](../issues/134))
 
 # Unimplemented, _might_ be implementable but very low priority
 
