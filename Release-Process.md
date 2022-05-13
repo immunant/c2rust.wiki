@@ -29,7 +29,7 @@ Based on https://dev.to/sharkdp/my-release-checklist-for-rust-programs-1m33
    - [ ] Review manual and update if needed
 
 6. Install and test the master locally
-   - [ ] cargo +stable install -f --path c2rust
+   - [ ] `cargo +stable install -f --path c2rust`
    - [ ] Test new features
    - [ ] Run benchmarks?
 
