@@ -7,8 +7,8 @@ First, you will need to be an owner of the relevant crates on crates.io. Any exi
 Based on https://dev.to/sharkdp/my-release-checklist-for-rust-programs-1m33
 
 1. Check and update dependencies
-   - [ ] Check cargo outdated
-   - [ ] Run cargo update
+   - [ ] Check cargo outdated (`cargo outdated -R`)
+   - [ ] Run `cargo update`
    - [ ] Manually update to new revisions (if needed)
 
 2. Clean up code base
@@ -18,7 +18,7 @@ Based on https://dev.to/sharkdp/my-release-checklist-for-rust-programs-1m33
 
 3. Bump version
    - [ ] Update the project version in Cargo.tomls
-   - [ ] Run cargo build to update Cargo.lock
+   - [ ] Run `cargo build` to update Cargo.lock
    - [ ] Search repo and update versions
 
 4. Compile release notes
