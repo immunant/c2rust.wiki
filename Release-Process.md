@@ -12,14 +12,13 @@ Based on https://dev.to/sharkdp/my-release-checklist-for-rust-programs-1m33
    - [ ] Manually update to new revisions (if needed)
 
 2. Clean up code base
-   - [ ] Run cargo clippy and review
-   - [ ] Run cargo fmt
+   - [ ] Review `cargo clippy` output
+   - [ ] Run `cargo fmt`
    - [ ] Run tests
 
 3. Bump version
-   - [ ] Update the project version in Cargo.tomls
+   - [ ] Update versions in `Cargo.toml`s (`./scripts/update-versions.sh x.y.z`)
    - [ ] Run `cargo build` to update Cargo.lock
-   - [ ] Search repo and update versions
 
 4. Compile release notes
 
@@ -35,18 +34,26 @@ Based on https://dev.to/sharkdp/my-release-checklist-for-rust-programs-1m33
 
 7. Run package script check
 
-       ./scripts/package.py --version VERSION check
+       ./scripts/package.py --version x.y.z check
 
 8. Dry run publish
 
        cargo publish --dry-run --allow-dirty
 
-9. Commit, push, pass CI
+    _fw (01/28/2023) - this does not work with a Cargo workspace. running with `-p` for each crate also doesn't work because cargo publish uses versions over path dependencies, but our intra-workspace deps have not actually been published yet_
+
+9. Commit, push, pass CI, merge
 
 10. Create release on github (with release notes)
 
+    Create a git tag through the GH release UI.
+
 11. Verify github deployment
+
+    _fw (01/28/2023) - what does this mean?_
 
 12. Publish to crates.io
 
-    The package.py script can do this with publish, but it also tries to tag a release at the same time. It's currently easier to just `cargo publish` manually in the correct reverse dependency order until we fix up the script.
+    The package.py script can do this with publish, but it also tries to tag a release at the same time. It's currently easier to just `cargo publish -p $crate` manually in the correct reverse dependency order until we fix up the script.
+
+    _fw (01/28/2023) - skip crates `exclude`d in the top-level `Cargo.toml`_
