@@ -17,7 +17,7 @@ Based on https://dev.to/sharkdp/my-release-checklist-for-rust-programs-1m33
    - [ ] Run tests
 
 3. Bump version
-   - [ ] Update versions in `Cargo.toml`s (`./scripts/update-versions.sh x.y.z`)
+   - [ ] Update versions in `Cargo.toml`s
    - [ ] Run `cargo build` to update Cargo.lock
 
 4. Compile release notes
