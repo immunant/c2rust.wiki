@@ -36,6 +36,8 @@ Based on https://dev.to/sharkdp/my-release-checklist-for-rust-programs-1m33
 
        ./scripts/package.py --version x.y.z check
 
+    _fw (01/28/2023) - this script was broken by [#804](https://github.com/immunant/c2rust/pull/804)_
+
 8. Dry run publish
 
        cargo publish --dry-run --allow-dirty
@@ -57,3 +59,24 @@ Based on https://dev.to/sharkdp/my-release-checklist-for-rust-programs-1m33
     The package.py script can do this with publish, but it also tries to tag a release at the same time. It's currently easier to just `cargo publish -p $crate` manually in the correct reverse dependency order until we fix up the script.
 
     _fw (01/28/2023) - skip crates `exclude`d in the top-level `Cargo.toml`_
+
+    ```sh
+    #!/bin/sh
+
+    # reverse topological order:
+    order=(
+        c2rust-asm-casts
+        c2rust-ast-builder
+        c2rust-ast-printer
+        c2rust-build-paths
+        c2rust-ast-exporter
+        c2rust-bitfields-derive
+        c2rust-bitfields
+        c2rust-transpile
+        c2rust
+    )
+
+    for crate in ${order[@]}; do
+        cargo publish -p $crate || break
+    done
+    ```
