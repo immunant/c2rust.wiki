@@ -58,6 +58,8 @@ Based on https://dev.to/sharkdp/my-release-checklist-for-rust-programs-1m33
 
     The package.py script can do this with publish, but it also tries to tag a release at the same time. It's currently easier to just `cargo publish -p $crate` manually in the correct reverse dependency order until we fix up the script.
 
+    Note that `cargo publish` requires `cargo login` or to have `CARGO_REGISTRY_TOKEN` set in the environment.
+
     _fw (01/28/2023) - skip crates `exclude`d in the top-level `Cargo.toml`_
 
     ```sh
